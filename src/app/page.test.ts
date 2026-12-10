@@ -4,6 +4,7 @@ import { test } from "node:test";
 
 const page = readFileSync(new URL("./page.tsx", import.meta.url), "utf8");
 const styles = readFileSync(new URL("./globals.css", import.meta.url), "utf8");
+const dateEffects = readFileSync(new URL("./daily-effects.tsx", import.meta.url), "utf8");
 
 test("keeps the Daily page's sections and demo content", () => {
   for (const text of [
@@ -27,4 +28,15 @@ test("keeps the responsive and reduced-motion fallbacks", () => {
   assert.match(styles, /@media\s*\(max-width:\s*720px\)/);
   assert.match(styles, /prefers-reduced-motion:\s*reduce/);
   assert.match(styles, /@supports\s+not/);
+});
+
+test("provides a visible, accessible native date picker for the displayed local date", () => {
+  assert.match(dateEffects, /type="date"/);
+  assert.match(dateEffects, /className="date-control"/);
+  assert.match(dateEffects, /aria-label="选择日期"/);
+  assert.match(dateEffects, /onChange=/);
+  assert.match(dateEffects, /parseLocalDateKey\(/);
+  assert.doesNotMatch(styles, /\.date-picker input\{[^}]*opacity:\s*0/);
+  assert.match(styles, /\.date-control\{[^}]*cursor:pointer/);
+  assert.match(styles, /\.date-control:focus-visible/);
 });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { formatLocalDate, localDateKey } from "@/lib/local-date";
+import { localDateKey, parseLocalDateKey } from "@/lib/local-date";
 
 export function LocalDate() {
   const [date, setDate] = useState<Date | null>(null);
@@ -11,9 +11,17 @@ export function LocalDate() {
   }, []);
 
   return (
-    <time className="date" id="todayDate" dateTime={date ? localDateKey(date) : "2026-12-10"}>
-      {date ? formatLocalDate(date) : "12月10日 · 星期四"}
-    </time>
+    <input
+      className="date-control"
+      aria-label="选择日期"
+      type="date"
+      value={date ? localDateKey(date) : "2026-12-10"}
+      onChange={(event) => {
+        const value = event.currentTarget.value;
+
+        if (value) setDate(parseLocalDateKey(value));
+      }}
+    />
   );
 }
 
