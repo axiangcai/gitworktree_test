@@ -20,7 +20,7 @@ export default function HomePage() {
           </div>
           <div className="hero-foot">
             <div className="summary"><strong>18°</strong><span>晴间多云</span></div>
-            <span>4 件小事 · 3 个习惯 · 一句好心情</span>
+            <span>4 件小事 · 6 个习惯 · 一句好心情</span>
           </div>
         </section>
 
@@ -49,6 +49,9 @@ export default function HomePage() {
               <div className="habit"><strong>6</strong><span>杯水</span></div>
               <div className="habit"><strong>4.8k</strong><span>步</span></div>
               <div className="habit"><strong>32m</strong><span>远离屏幕</span></div>
+              <div className="habit"><strong>20m</strong><span>阅读</span></div>
+              <div className="habit"><strong>10m</strong><span>拉伸</span></div>
+              <div className="habit"><strong>5m</strong><span>冥想</span></div>
             </div>
           </article>
 
