@@ -1,12 +1,3 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f5f5f7">
-<title>日常 · 给生活留一点空间</title>
-<style>
 :root{--ink:#1d1d1f;--muted:#6e6e73;--glass:rgba(255,255,255,.64);--edge:rgba(255,255,255,.86);--shadow:0 24px 70px rgba(49,49,70,.08),inset 0 1px rgba(255,255,255,.8)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -47,52 +38,3 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:32px 6px 0;co
 @supports not ((backdrop-filter:blur(20px)) or (-webkit-backdrop-filter:blur(20px))){.glass{background:rgba(255,255,255,.94)}}
 @media(max-width:720px){.page{width:calc(100% - 24px);padding-top:18px}header{align-items:flex-start;flex-direction:column;gap:14px;padding-bottom:24px}.date{padding:0}.hero{min-height:480px;padding:27px;border-radius:28px}.hero-copy{margin:58px 0 42px}.hero-foot{align-items:flex-start;flex-direction:column;gap:12px}.grid{grid-template-columns:1fr;gap:14px;margin-top:14px}.card{padding:24px;border-radius:24px}.habits{min-height:auto}.habit-grid{grid-template-columns:1fr;gap:9px}.habit{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 16px}.habit strong{margin:0}.habit span{text-align:right}footer{flex-direction:column;gap:8px;padding-top:26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.js .reveal{opacity:1;transform:none}}
-</style>
-</head>
-<body>
-<main class="page">
-<header class="reveal"><div><p class="eyebrow">给生活留一点空间</p><h1>早上好。</h1></div><time class="date" id="todayDate" datetime="2026-12-10">12月10日 · 星期四</time></header>
-<section class="hero glass reveal" aria-labelledby="today-title">
-<div class="pill"><span class="dot" aria-hidden="true"></span>今天</div>
-<div class="hero-copy"><h2 id="today-title">今天，慢一点也很好。</h2><p>把重要的事放在心上，也给自己留一点空白。其他的，明天再说。</p></div>
-<div class="hero-foot"><div class="summary"><strong>18°</strong><span>晴间多云</span></div><span>4 件小事 · 3 个习惯 · 一句好心情</span></div>
-</section>
-<section class="grid" aria-label="今日概览">
-<article class="card glass weather reveal"><div><p class="label">天气</p><p class="temp">18°</p></div><div class="weather-foot"><div class="note">午后阳光正好。<br>最高 21° · 最低 12°</div><span class="sun" aria-label="晴天"></span></div></article>
-<article class="card glass tasks reveal"><p class="label">今天要做</p><div class="task-list">
-<div class="task done"><span class="check" aria-hidden="true"></span><span class="task-name">早晨散步</span><time class="task-time">08:10</time></div>
-<div class="task"><span class="check" aria-hidden="true"></span><span class="task-name">回复两条消息</span><time class="task-time">11:30</time></div>
-<div class="task"><span class="check" aria-hidden="true"></span><span class="task-name">买些新鲜食材</span><time class="task-time">17:40</time></div>
-<div class="task"><span class="check" aria-hidden="true"></span><span class="task-name">读书二十分钟</span><time class="task-time">晚上</time></div>
-</div></article>
-<article class="card glass habits reveal"><p class="label">日常习惯</p><div class="habit-grid">
-<div class="habit"><strong>6</strong><span>杯水</span></div><div class="habit"><strong>4.8k</strong><span>步</span></div><div class="habit"><strong>32m</strong><span>远离屏幕</span></div>
-</div></article>
-<article class="card glass quote reveal"><div><p class="label">给今天的一句话</p><blockquote>“生活的大部分，就藏在平凡的日子里。”</blockquote></div><cite>— 写给今天的自己</cite></article>
-</section>
-<footer class="reveal"><span>日常 · 让每一天多一点从容。</span><span>好好过今天。</span></footer>
-</main>
-<script>
-(() => {
-  document.documentElement.classList.add('js');
-  const date = new Date();
-  const dateElement = document.getElementById('todayDate');
-  if (dateElement) {
-    dateElement.textContent = new Intl.DateTimeFormat('zh-CN', {year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(date);
-    dateElement.dateTime = date.toISOString().slice(0,10);
-  }
-  const cards = document.querySelectorAll('.reveal');
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-    cards.forEach(card => card.classList.add('visible'));
-    return;
-  }
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('visible'); currentObserver.unobserve(entry.target); }
-    });
-  }, {threshold:.12});
-  cards.forEach((card,index) => { card.style.transitionDelay = Math.min(index * 65,260) + 'ms'; observer.observe(card); });
-})();
-</script>
-</body>
-</html>
